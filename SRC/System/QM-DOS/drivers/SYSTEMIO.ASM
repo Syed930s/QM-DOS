@@ -1,23 +1,4 @@
-; SYSTEMIO - resident exFAT driver. Loaded by KERNEL.SYS at 1800:0000, entered by far call.
-; Installs INT 60h. CL = function, CF=1 on error. Paths are relative to the current
-; directory unless they start with '\' (an optional "X:" prefix is ignored; '.' and '..' work).
-; General registers are clobbered except as stated; DS, ES and SS:SP are preserved.
-;   00 find     DS:SI=path                     -> EAX=first cluster, ECX=size, EDX=attr (10h = dir)
-;   01 load     EAX=cluster, ES:0=dest         loads whole chain
-;   02 rdclu    EAX=cluster, ES:BX=dest        read one cluster
-;   03 wrclu    EAX=cluster, ES:BX=src         write one cluster
-;   04 next     EAX=cluster                    -> EAX=next cluster
-;   05 setnext  EAX=cluster, EDX=value         write FAT entry
-;   06 free     -> EAX=first free cluster (allocation bitmap)
-;   07 rdsec    EAX=absolute LBA, ES:BX=dest   read one sector
-;   08 wrsec    EAX=absolute LBA, ES:BX=src    write one sector
-;   09 mode     AL=1 read-only, AL=0 read/write (writes 3,5,8,13,14 fail while read-only)
-;   10 setcwd   DS:SI=path                     change current directory
-;   11 getcwd   ES:DI=dest                     current directory (ASCIIZ, no drive/leading '\')
-;   12 readdir  EAX=dir cluster, EDX=index, ES:DI=26-byte record -> CF=1 at end
-;               record: +0 name (ASCIIZ, 16) +16 attr (w) +18 size (d) +22 first cluster (d)
-;   13 create   DS:SI=path, ES:0=data, EDX=size, AL=attr (20h file, 10h dir) -> EAX=first cluster
-;   14 delete   DS:SI=path                     file, or empty directory
+
 org 0x0000
 use16
 
